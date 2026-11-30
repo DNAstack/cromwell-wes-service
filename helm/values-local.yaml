@@ -1,0 +1,30 @@
+# Local override for `dnaservice wallet-render` (CU-1k5fpda9v91). Not used by alpha/beta/prod.
+# Each key is the direct URL override workbench-helm-library's dnastack.<service>.<kind> helpers
+# read before falling back to the computed https://<appName>.<spaceDnsName> form. Ports match
+# services.yaml in dnastack-workspace.
+wallet:
+  externalUrl: http://localhost:8081
+  internalUrl: http://localhost:8081
+  resourceUrl: http://localhost:8081
+workspacesWes:
+  externalUrl: http://localhost:8090
+  internalUrl: http://localhost:8090
+  resourceUrl: http://localhost:8090
+
+# --- Deployment-pipeline required values, unrelated to Wallet CRDs ---
+# zz_required.yaml guards these with `required`; wallet-render only needs `helm template` to succeed.
+image:
+  repository: placeholder/not-used-locally
+app:
+  configVersion: local
+  cromwell:
+    gcpExecutionProject: placeholder-not-used-locally
+    gcpBucket: placeholder-not-used-locally
+    gcpStagingLocation: placeholder-not-used-locally
+database:
+  postgresVersion: "17"
+  postgresInstance: local
+cloud:
+  clusterNamespace: local
+  clusterName: local
+  spaceDnsName: local.dnastack.com
